@@ -1,0 +1,1117 @@
+/* Police Nunito Sans, rangée dans le dossier FONTS */
+@font-face {
+    font-family: "Nunito Sans";
+    src: url("../FONTS/nunito-sans.woff2") format("woff2");
+    font-weight: 200 1000;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Importer Tailwind pour le floutage */
+
+@import "tailwindcss";
+
+/* Couleurs du site */
+:root {
+    --bleu-nuit: #0d2847;
+    --turquoise: #12707d;
+    --turquoise-fonce: #0d5a65;
+    --texte: #1d2b3e;
+    --texte-doux: #5b6b80;
+    --bordure: #d9dee5;
+    --fond: #f4f6f8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Nunito Sans", Arial, sans-serif;
+    color: var(--texte);
+    background-color: var(--fond);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* Bandeau blanc */
+.entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 14px 7%;
+    background-color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Logo et titre */
+.identite {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--bleu-nuit);
+    text-decoration: none;
+}
+
+.logo {
+    width: 40px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.nom-site {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.ville {
+    margin: 2px 0 0;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    font-size: 12px;
+}
+
+/* Navigation */
+.navigation {
+    display: flex;
+    gap: 40px;
+}
+
+.navigation a {
+    padding: 10px 0;
+    color: var(--texte);
+    font-size: 18px;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+}
+
+.navigation a:hover,
+.navigation a[aria-current="page"] {
+    color: var(--turquoise);
+    font-weight: 700;
+    border-bottom-color: var(--turquoise);
+}
+
+/* Boutons turquoise */
+.bouton-signaler,
+.bouton-envoyer {
+    background-color: var(--turquoise);
+    border-radius: 8px;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.bouton-signaler:hover,
+.bouton-envoyer:hover {
+    background-color: var(--turquoise-fonce);
+}
+
+.bouton-signaler {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    gap: 12px;
+    padding: 12px 22px;
+    font-size: 18px;
+}
+
+.bouton-signaler span[aria-hidden="true"] {
+    font-size: 26px;
+    line-height: 1;
+}
+
+/* Grande photo sous le menu */
+.banniere {
+    position: relative;
+    padding: 24px 7% 110px;
+}
+
+.banniere-fond {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 75%;
+}
+
+.flou-degrade {
+    position: absolute;
+    inset: 0;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    -webkit-mask-image: linear-gradient(to right, black 0%, black 30%, transparent 70%);
+    mask-image: linear-gradient(to right, black 0%, black 30%, transparent 70%);
+    pointer-events: none;
+}
+
+.banniere h1 {
+    position: relative;
+    margin: 0 0 10px;
+    color: var(--bleu-nuit);
+    font-size: clamp(32px, 4vw, 54px);
+    font-weight: 800;
+    line-height: 1.05;
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.9),
+                 0 2px 4px rgba(13, 40, 71, 0.2);
+}
+
+.banniere h1 span {
+    color: var(--turquoise);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+}
+
+.banniere p {
+    position: relative;
+    margin: 0;
+    font-size: clamp(16px, 1.6vw, 22px);
+    font-weight: 600;
+    color: var(--bleu-nuit);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.9),
+                 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Pour que la carte et le formulaire remontent sur la photo */
+.zone-principale {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 14px;
+    margin: -60px 4% 0;
+}
+
+.carte,
+.formulaire,
+.signalement,
+.bloc {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(13, 40, 71, 0.08);
+}
+
+.carte {
+    padding: 10px;
+    align-self: start;
+}
+
+/* Pour que la carte garde ses proportions */
+.carte img {
+    width: 100%;
+    border-radius: 6px;
+}
+
+.carte iframe {
+    display: block;
+    width: 100%;
+    height: 450px;
+    border: 0;
+    border-radius: 6px;
+}
+
+/* Formulaire */
+.formulaire {
+    padding: 22px 24px;
+}
+
+.formulaire h2 {
+    margin: 0 0 18px;
+    color: var(--bleu-nuit);
+    font-size: 22px;
+}
+
+.ligne {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.champ {
+    position: relative;
+    margin-bottom: 16px;
+}
+
+.champ label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.obligatoire {
+    color: #d33;
+}
+
+.champ input[type="text"],
+.champ input[type="email"],
+.champ select,
+.champ textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    font: inherit;
+    color: var(--texte);
+    background-color: white;
+}
+
+.champ textarea {
+    resize: vertical;
+}
+
+.champ input:focus,
+.champ select:focus,
+.champ textarea:focus {
+    outline: 2px solid var(--turquoise);
+    border-color: transparent;
+}
+
+/* Zone pointillée pour la photo */
+.champ .zone-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 110px;
+    border: 2px dashed var(--bordure);
+    border-radius: 6px;
+    color: var(--texte-doux);
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.zone-photo:hover {
+    border-color: var(--turquoise);
+}
+
+.zone-photo strong {
+    color: var(--texte);
+    font-size: 16px;
+}
+
+/* Le champ fichier reste visible (affiche le nom de la photo choisie) */
+.champ input[type="file"] {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--texte-doux);
+}
+
+/* Contour quand on arrive sur le champ avec la touche Tab */
+.champ:focus-within .zone-photo {
+    border-color: var(--turquoise);
+}
+
+.aide {
+    margin: 4px 0 0;
+    text-align: right;
+    font-size: 13px;
+    color: var(--texte-doux);
+}
+
+.bouton-envoyer {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Page Contact */
+.banniere-petite {
+    padding-bottom: 90px;
+}
+
+.zone-contact {
+    grid-template-columns: 1.6fr 1fr;
+    margin-bottom: 40px;
+}
+
+.infos-contact {
+    align-self: start;
+}
+
+.infos-contact p {
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.encadre {
+    margin-top: 20px;
+    padding: 16px;
+    border-left: 4px solid var(--turquoise);
+    border-radius: 6px;
+    background-color: var(--fond);
+}
+
+.encadre p {
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+.encadre a {
+    color: var(--turquoise);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.encadre a:hover {
+    text-decoration: underline;
+}
+
+/* Page À propos */
+.page-contenu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 1100px;
+    margin: -60px auto 40px;
+    padding: 0 4%;
+}
+
+.bloc {
+    padding: 24px 28px;
+}
+
+.bloc h2 {
+    margin: 0 0 14px;
+    color: var(--bleu-nuit);
+    font-size: 22px;
+}
+
+.bloc p {
+    margin: 0 0 10px;
+    line-height: 1.6;
+}
+
+/* Les 3 étapes */
+.etapes,
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.etape {
+    padding: 18px;
+    border-radius: 8px;
+    background-color: var(--fond);
+}
+
+.numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--turquoise);
+    color: white;
+    font-weight: 800;
+}
+
+.etape h3,
+.categories h3 {
+    margin: 12px 0 6px;
+    color: var(--bleu-nuit);
+    font-size: 17px;
+}
+
+.etape p {
+    font-size: 15px;
+}
+
+.etape .statut {
+    display: inline-block;
+}
+
+/* Les catégories */
+.categories li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.categories img {
+    width: 80px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.categories h3 {
+    margin-top: 0;
+}
+
+.categories p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--texte-doux);
+}
+
+/* Bandeau final */
+.appel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.appel h2 {
+    margin-bottom: 6px;
+}
+
+.appel p {
+    margin: 0;
+}
+
+.appel-liens {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Page Signalements */
+.filtres {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+}
+
+.filtres-titre {
+    margin: 0;
+    font-weight: 700;
+}
+
+.filtres .statut {
+    font-size: 14px;
+}
+
+
+.liste-signalements {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Version plus grande des cartes de l'accueil */
+.signalement-grand {
+    padding: 14px;
+}
+
+.signalement-grand img {
+    width: 170px;
+    height: 150px;
+}
+
+.signalement-grand .signalement-texte {
+    font-size: 15px;
+}
+
+.signalement-grand h2 {
+    margin: 2px 0 6px;
+    color: var(--bleu-nuit);
+    font-size: 19px;
+}
+
+.categorie {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 4px;
+    background-color: var(--fond);
+    color: var(--turquoise);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.signalement-grand .infos {
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.signalement-grand .infos a {
+    color: var(--turquoise);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.signalement-grand .infos a:hover {
+    text-decoration: underline;
+}
+
+/* Page Suivi */
+.resume {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 16px 20px;
+}
+
+.resume-case {
+    margin: 0;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: var(--fond);
+    text-align: center;
+    color: var(--texte-doux);
+}
+
+.resume-case strong {
+    display: block;
+    color: var(--bleu-nuit);
+    font-size: 26px;
+}
+
+.texte-examiner { color: #c25e00 !important; }
+.texte-en-cours { color: #1d5fae !important; }
+.texte-resolu { color: #1d7a3a !important; }
+
+.demande {
+    padding: 18px 20px;
+}
+
+/* Arriver sur une demande depuis la page Signalements la met en valeur */
+.demande:target {
+    outline: 2px solid var(--turquoise);
+}
+
+.demande-haut {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.demande-haut img {
+    width: 90px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.demande-texte {
+    flex: 1;
+}
+
+.demande-texte p {
+    margin: 0;
+}
+
+.numero-dossier {
+    color: var(--texte-doux);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.demande h2 {
+    margin: 2px 0 4px;
+    font-size: 19px;
+}
+
+.demande .lieu {
+    font-size: 14px;
+}
+
+/* Barre de progression en 4 étapes */
+.progression {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 22px 0 6px;
+    padding: 0;
+    list-style: none;
+}
+
+.progression li {
+    position: relative;
+    padding-top: 26px;
+    text-align: center;
+    color: var(--texte-doux);
+    font-size: 14px;
+}
+
+/* La pastille */
+.progression li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 1;
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    border: 3px solid var(--bordure);
+    border-radius: 50%;
+    background-color: white;
+}
+
+/* Le trait vers l'étape suivante */
+.progression li::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 100%;
+    height: 3px;
+    background-color: var(--bordure);
+}
+
+.progression li:last-child::after {
+    display: none;
+}
+
+.progression li.fait {
+    color: var(--texte);
+}
+
+.progression li.fait::before {
+    border-color: var(--turquoise);
+    background-color: var(--turquoise);
+}
+
+/* Le trait est coloré seulement si l'étape suivante est faite aussi */
+.progression li.fait:has(+ li.fait)::after {
+    background-color: var(--turquoise);
+}
+
+.progression li.actuel {
+    color: var(--turquoise);
+    font-weight: 700;
+}
+
+.progression li.actuel::before {
+    box-shadow: 0 0 0 4px rgba(18, 112, 125, 0.2);
+}
+
+/* Historique dépliable */
+.historique {
+    margin-top: 14px;
+    border-top: 1px solid var(--bordure);
+    padding-top: 10px;
+}
+
+.historique summary {
+    color: var(--turquoise);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.historique ul {
+    margin: 12px 0 0;
+    padding: 0 0 0 14px;
+    border-left: 2px solid var(--bordure);
+    list-style: none;
+}
+
+.historique li {
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.historique li span {
+    display: block;
+    color: var(--texte-doux);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Derniers signalements */
+.derniers {
+    margin: 30px 4% 40px;
+}
+
+.derniers-titre {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.derniers-titre h2 {
+    margin: 0 0 14px;
+    color: var(--bleu-nuit);
+    font-size: 22px;
+}
+
+.derniers-titre a {
+    color: var(--turquoise);
+    text-decoration: none;
+}
+
+.derniers-titre a:hover {
+    text-decoration: underline;
+}
+
+.cartes-signalement {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.signalement {
+    display: flex;
+    gap: 14px;
+    padding: 10px;
+}
+
+.signalement img {
+    width: 130px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.signalement-texte {
+    flex: 1;
+    font-size: 14px;
+}
+
+.signalement-haut {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.signalement h3 {
+    margin: 4px 0;
+    font-size: 15px;
+}
+
+.signalement p {
+    margin: 0 0 6px;
+}
+
+.lieu {
+    color: var(--texte-doux);
+}
+
+.infos {
+    display: flex;
+    justify-content: space-between;
+    color: var(--texte-doux);
+    font-size: 13px;
+}
+
+/* Pastilles de statut */
+.statut {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.statut-examiner {
+    background-color: #fdeee0;
+    color: #c25e00;
+}
+
+.statut-en-cours {
+    background-color: #e3effc;
+    color: #1d5fae;
+}
+
+.statut-resolu {
+    background-color: #e2f5e7;
+    color: #1d7a3a;
+}
+
+/* Bandeau bleu */
+.bas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 16px 5%;
+    background-color: var(--bleu-nuit);
+    color: #c9d3df;
+    font-size: 14px;
+}
+
+.bas p {
+    margin: 0;
+}
+
+.bas .bas-titre {
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.bas a {
+    color: white;
+}
+
+/* Écrans de 1100px ou moins */
+@media (max-width: 1100px) {
+    /* Cartes de signalement les unes sous les autres */
+    .cartes-signalement {
+        grid-template-columns: 1fr;
+    }
+
+    /* L'en-tête se resserre pour que le titre reste sur une ligne */
+    .entete {
+        gap: 20px;
+        padding: 14px 4%;
+    }
+
+    .nom-site {
+        font-size: 22px;
+    }
+
+    .ville {
+        letter-spacing: 6px;
+        font-size: 11px;
+    }
+
+    .navigation {
+        gap: 24px;
+    }
+
+    .navigation a {
+        font-size: 16px;
+    }
+
+    .bouton-signaler {
+        gap: 8px;
+        padding: 10px 16px;
+        font-size: 16px;
+    }
+}
+
+/* Écrans de 900px ou moins */
+@media (max-width: 900px) {
+    .entete {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 14px 5%;
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0;
+        order: 3;
+        width: 100%;
+        border-top: 1px solid var(--bordure);
+    }
+
+    .navigation a {
+        flex: 1;
+        text-align: center;
+    }
+
+    .zone-principale,
+    .etapes,
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Écrans de 600px ou moins (smartphones) */
+@media (max-width: 600px) {
+    /* En-tête sur deux lignes (logo + bouton puis le menu en onglets) */
+    .entete {
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 16px 0;
+    }
+
+    .logo {
+        width: 32px;
+        height: 40px;
+    }
+
+    .nom-site {
+        font-size: 18px;
+    }
+
+    .ville {
+        letter-spacing: 6px;
+        font-size: 11px;
+    }
+
+    /* 3 place le menu après le bouton, donc sur la 2e ligne */
+    .navigation {
+        order: 3;
+        width: 100%;
+        gap: 0;
+        border-top: 1px solid var(--bordure);
+    }
+
+    /* 3 onglets de même largeur */
+    .navigation a {
+        flex: 1;
+        padding: 12px 0;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    /* Voile blanc en haut de la photo */
+    .banniere {
+        padding: 20px 16px 80px;
+    }
+
+    .banniere::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%);
+    }
+
+    /* Le texte passe au-dessus du voile */
+    .banniere h1,
+    .banniere p {
+        z-index: 1;
+    }
+
+    .banniere h1 {
+        font-size: 5.5vw;
+    }
+
+    .banniere p {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .zone-principale {
+        margin: -50px 12px 0;
+    }
+
+    .zone-contact {
+        margin-bottom: 32px;
+    }
+
+    .page-contenu {
+        margin: -50px 0 32px;
+        padding: 0 12px;
+    }
+
+    .bloc {
+        padding: 18px 16px;
+    }
+
+    .appel,
+    .appel-liens {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .signalement-grand h2 {
+        font-size: 17px;
+    }
+
+    .resume {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Le statut passe sous le texte pour laisser de la place au titre */
+    .demande-haut {
+        flex-wrap: wrap;
+    }
+
+    .demande-haut img {
+        width: 70px;
+        height: 66px;
+    }
+
+    .demande-texte {
+        min-width: 0;
+        flex-basis: calc(100% - 84px);
+    }
+
+    .demande h2 {
+        font-size: 17px;
+    }
+
+    .progression li {
+        font-size: 12px;
+    }
+
+    /* Ce bouton-là garde son texte contrairement à celui de l'en-tête */
+    .bouton-appel {
+        width: auto;
+        height: auto;
+        padding: 12px 20px;
+        border-radius: 8px;
+    }
+
+    .formulaire {
+        padding: 18px 16px;
+    }
+
+    .ligne {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .derniers {
+        margin: 24px 12px 32px;
+    }
+
+    .derniers-titre {
+        flex-direction: column;
+        gap: 0;
+        margin-bottom: 12px;
+    }
+
+    .derniers-titre h2 {
+        margin-bottom: 4px;
+    }
+
+    .signalement img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .bas {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+
+/* Très petits écrans : le bouton devient un rond «+» */
+@media (max-width: 440px) {
+    .bouton-signaler {
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    .texte-bouton {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}

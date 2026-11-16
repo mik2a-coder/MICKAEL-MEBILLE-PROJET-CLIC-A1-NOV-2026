@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos – Aiuta a to cità</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link href="./dist/output.css" rel="stylesheet">
+</head>
+<body>
+    <div class="haut-de-page">
+    <header class="entete">
+      
+        <!-- Logo et nom du site -->
+        <a href="index.html" class="identite">
+            <img src="IMAGES/logo-symbole.png" alt="" class="logo">
+            <div>
+                <p class="nom-site">Aiuta a to cità</p>
+                <p class="ville">Aiacciu</p>
+            </div>
+        </a>
+
+        <!-- Menu de navigation -->
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="index.html">Accueil</a>
+            <a href="signalements.html">Signalements</a>
+            <a href="suivi.html">Suivi</a>
+        </nav>
+
+        <!-- Lien omme un bouton -->
+        <a href="index.html#nouveau-signalement" class="bouton-signaler">
+            <span aria-hidden="true">+</span>
+            <span class="texte-bouton">Signaler un problème</span>
+        </a>
+    </header>
+
+        <!-- Bannière plus basse -->
+        <section class="banniere banniere-petite" aria-labelledby="titre-apropos">
+            <img src="IMAGES/banniere-ajaccio.png" alt="" class="banniere-fond">
+            <div class="flou-degrade"></div>
+            <h1 id="titre-apropos">À propos</h1>
+            <p>Un projet pour une ville plus propre et plus sûre</p> 
+            <p>construit avec ses habitants.</p>
+        </section>
+    </div>
+    <main>
+
+        <div class="page-contenu">
+            <!-- Présentation -->
+            <section class="bloc" aria-labelledby="titre-qui">
+                <h2 id="titre-qui">Qui sommes-nous&nbsp;?</h2>
+                <p>
+                    <strong>Aiuta a to cità</strong> est un projet étudiant réalisé par
+                    <strong>Mickaël Mébille</strong>, à Ajaccio.
+                </p>
+                <p>
+                    Mon but : permettre à chaque habitant de signaler facilement un problème
+                    dans l'espace public (une plaque d'égout cassée, un lampadaire en panne, des
+                    déchets abandonnés…) et de suivre sa résolution, étape par étape.
+                </p>
+            </section>
+
+            <!-- Fonctionnement en 3 étapes -->
+            <section class="bloc" aria-labelledby="titre-etapes">
+                <h2 id="titre-etapes">Comment ça marche&nbsp;?</h2>
+                <ol class="etapes">
+                    <li class="etape">
+                        <span class="numero" aria-hidden="true">1</span>
+                        <h3>Vous signalez</h3>
+                        <p>Prenez une photo, choisissez la catégorie et décrivez le problème. Votre position est ajoutée si vous l'autorisez.</p>
+                        <span class="statut statut-examiner">À examiner</span>
+                    </li>
+                    <li class="etape">
+                        <span class="numero" aria-hidden="true">2</span>
+                        <h3>La ville intervient</h3>
+                        <p>Le signalement est examiné puis transmis au service concerné, qui planifie l'intervention.</p>
+                        <span class="statut statut-en-cours">En cours</span>
+                    </li>
+                    <li class="etape">
+                        <span class="numero" aria-hidden="true">3</span>
+                        <h3>Vous suivez</h3>
+                        <p>Retrouvez l'avancement dans la page Suivi, jusqu'à ce que le problème soit réglé.</p>
+                        <span class="statut statut-resolu">Résolu</span>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Catégories -->
+            <section class="bloc" aria-labelledby="titre-categories">
+                <h2 id="titre-categories">Ce que vous pouvez signaler</h2>
+                <ul class="categories">
+                    <li>
+                        <img src="IMAGES/plaque-egout.png" alt="">
+                        <div>
+                            <h3>Voirie</h3>
+                            <p>Trous, plaques d'égout, trottoirs abîmés.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <img src="IMAGES/lampadaire.png" alt="">
+                        <div>
+                            <h3>Éclairage</h3>
+                            <p>Lampadaires en panne ou dangereux.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <img src="IMAGES/dechets.png" alt="">
+                        <div>
+                            <h3>Propreté</h3>
+                            <p>Dépôts sauvages, conteneurs débordants.</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Appel à l'action -->
+            <section class="bloc appel" aria-labelledby="titre-appel">
+                <div>
+                    <h2 id="titre-appel">Vous avez repéré un problème&nbsp;?</h2>
+                    <p>Quelques secondes suffisent pour le signaler.</p>
+                </div>
+                <div class="appel-liens">
+                    <a href="index.html#nouveau-signalement" class="bouton-signaler bouton-appel">
+                        <span aria-hidden="true">+</span>
+                        Signaler un problème
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bas">
+        <div>
+            <p class="bas-titre">Ma ville à améliorer — Aiacciu</p>
+            <p>Ensemble pour un cadre de vie plus sûr et plus agréable.</p>
+        </div>
+        <p class="bas-liens">
+            <a href="contact.html">Nous contacter</a> ·
+            <a href="apropos.html" aria-current="page">À propos</a> ·
+            Projet étudiant Mickaël Mébille · CLIC A1 2026
+        </p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suivi – Aiuta a to cità</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link href="./dist/output.css" rel="stylesheet">
+</head>
+<body>
+    <div class="haut-de-page">
+    <header class="entete">
+        <!-- Logo et nom du site -->
+        <a href="index.html" class="identite">
+            <img src="IMAGES/logo-symbole.png" alt="" class="logo">
+            <div>
+                <p class="nom-site">Aiuta a to cità</p>
+                <p class="ville">Aiacciu</p>
+            </div>
+        </a>
+
+        <!-- Menu de navigation -->
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="index.html">Accueil</a>
+            <a href="signalements.html">Signalements</a>
+            <a href="suivi.html" aria-current="page">Suivi</a>
+        </nav>
+
+        <!-- Lien présenté comme un bouton -->
+        <a href="index.html#nouveau-signalement" class="bouton-signaler">
+            <span aria-hidden="true">+</span>
+            <span class="texte-bouton">Signaler un problème</span>
+        </a>
+    </header>
+
+        <!-- Bannière plus basse que sur l'accueil -->
+        <section class="banniere banniere-petite" aria-labelledby="titre-suivi">
+            <img src="IMAGES/banniere-ajaccio.png" alt="" class="banniere-fond">
+            <div class="flou-degrade"></div>
+            <h1 id="titre-suivi">Mes demandes</h1>
+            <p>Suivez l'avancement de vos signalements, étape par étape.</p>
+        </section>
+    </div>
+
+    <main>
+
+
+        <div class="page-contenu">
+            <!-- Résumé chiffré -->
+            <section class="bloc resume" aria-label="Résumé de mes demandes">
+                <p class="resume-case"><strong>3</strong> demandes</p>
+                <p class="resume-case"><strong class="texte-examiner">1</strong> à examiner</p>
+                <p class="resume-case"><strong class="texte-en-cours">1</strong> en cours</p>
+                <p class="resume-case"><strong class="texte-resolu">1</strong> résolue</p>
+            </section>
+
+            <!-- Demande 1 -->
+            <article class="bloc demande" id="sig-0012">
+                <div class="demande-haut">
+                    <img src="IMAGES/plaque-egout.png" alt="Plaque d'égout cassée">
+                    <div class="demande-texte">
+                        <p class="numero-dossier">N° SIG-2025-0012</p>
+                        <h2>Plaque d'égout endommagée</h2>
+                        <p class="lieu">Ajaccio – Centre-ville · envoyé le 12 mars 2025</p>
+                    </div>
+                    <span class="statut statut-examiner">À examiner</span>
+                </div>
+
+                <!-- Barre de progression : fait = étape passée, actuel = étape en cours -->
+                <ol class="progression" aria-label="Avancement">
+                    <li class="fait actuel" aria-current="step">Envoyé</li>
+                    <li>Pris en compte</li>
+                    <li>En cours</li>
+                    <li>Résolu</li>
+                </ol>
+
+                <details class="historique">
+                    <summary>Voir l'historique</summary>
+                    <ul>
+                        <li><span>12 mars 2025</span>Signalement envoyé avec photo et position.</li>
+                    </ul>
+                </details>
+            </article>
+
+            <!-- Demande 2 -->
+            <article class="bloc demande" id="sig-0009">
+                <div class="demande-haut">
+                    <img src="IMAGES/lampadaire.png" alt="Lampadaire allumé la nuit">
+                    <div class="demande-texte">
+                        <p class="numero-dossier">N° SIG-2025-0009</p>
+                        <h2>Éclairage défectueux</h2>
+                        <p class="lieu">Cours Napoléon · envoyé le 8 mars 2025</p>
+                    </div>
+                    <span class="statut statut-en-cours">En cours</span>
+                </div>
+
+                <ol class="progression" aria-label="Avancement">
+                    <li class="fait">Envoyé</li>
+                    <li class="fait">Pris en compte</li>
+                    <li class="fait actuel" aria-current="step">En cours</li>
+                    <li>Résolu</li>
+                </ol>
+
+                <details class="historique">
+                    <summary>Voir l'historique</summary>
+                    <ul>
+                        <li><span>11 mars 2025</span>Intervention planifiée par le service éclairage.</li>
+                        <li><span>9 mars 2025</span>Signalement pris en compte par la ville.</li>
+                        <li><span>8 mars 2025</span>Signalement envoyé avec photo et position.</li>
+                    </ul>
+                </details>
+            </article>
+
+            <!-- Demande 3 -->
+            <article class="bloc demande" id="sig-0007">
+                <div class="demande-haut">
+                    <img src="IMAGES/dechets.png" alt="Sacs poubelle posés à côté des conteneurs">
+                    <div class="demande-texte">
+                        <p class="numero-dossier">N° SIG-2025-0007</p>
+                        <h2>Dépôt de déchets</h2>
+                        <p class="lieu">Quartier des Cannes · envoyé le 2 mars 2025</p>
+                    </div>
+                    <span class="statut statut-resolu">Résolu</span>
+                </div>
+
+                <ol class="progression" aria-label="Avancement">
+                    <li class="fait">Envoyé</li>
+                    <li class="fait">Pris en compte</li>
+                    <li class="fait">En cours</li>
+                    <li class="fait actuel" aria-current="step">Résolu</li>
+                </ol>
+
+                <details class="historique">
+                    <summary>Voir l'historique</summary>
+                    <ul>
+                        <li><span>6 mars 2025</span>Déchets enlevés. Merci pour votre signalement !</li>
+                        <li><span>4 mars 2025</span>Équipe de propreté envoyée sur place.</li>
+                        <li><span>3 mars 2025</span>Signalement pris en compte par la ville.</li>
+                        <li><span>2 mars 2025</span>Signalement envoyé avec photo et position.</li>
+                    </ul>
+                </details>
+            </article>
+        </div>
+    </main>
+
+    <footer class="bas">
+        <div>
+            <p class="bas-titre">Aiuta a to cità — Aiacciu</p>
+            <p>Ensemble pour un cadre de vie plus sûr et plus agréable.</p>
+        </div>
+        <p class="bas-liens">
+            <a href="contact.html">Nous contacter</a> ·
+            <a href="apropos.html">À propos</a> ·
+            Projet étudiant Mickaël Mébille · CLIC A1 2026
+        </p>
+    </footer>
+</body>
+</html>

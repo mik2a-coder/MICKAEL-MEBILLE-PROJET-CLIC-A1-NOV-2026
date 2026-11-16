@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nous contacter – Aiuta a to cità</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link href="./dist/output.css" rel="stylesheet">
+</head>
+<body>
+    <div class="haut-de-page">
+    <header class="entete">
+        <!-- Logo et nom du site -->
+        <a href="index.html" class="identite">
+            <img src="IMAGES/logo-symbole.png" alt="" class="logo">
+            <div>
+                <p class="nom-site">Aiuta a to cità</p>
+                <p class="ville">Aiacciu</p>
+            </div>
+        </a>
+
+        <!-- Menu de navigation -->
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="index.html">Accueil</a>
+            <a href="signalements.html">Signalements</a>
+            <a href="suivi.html">Suivi</a>
+        </nav>
+
+        <!-- Lien comme un bouton -->
+        <a href="index.html#nouveau-signalement" class="bouton-signaler">
+            <span aria-hidden="true">+</span>
+            <span class="texte-bouton">Signaler un problème</span>
+        </a>
+    </header>
+
+        <!-- Bannière plus basse -->
+        <section class="banniere banniere-petite" aria-labelledby="titre-contact">
+            <img src="IMAGES/banniere-ajaccio.png" alt="" class="banniere-fond">
+            <div class="flou-degrade"></div>
+            <h1 id="titre-contact">Nous contacter</h1>
+            <p>Une question, une idée ou une remarque sur le site ?</p>
+            <p>Écrivez-nous.</p>
+        </section>
+    </div>
+
+    <main>
+        <!-- Formulaire et informations côte à côte -->
+        <div class="zone-principale zone-contact">
+            <section class="formulaire" aria-labelledby="titre-message">
+                <h2 id="titre-message">Envoyer un message</h2>
+
+                <form>
+                    <div class="ligne">
+                        <div class="champ">
+                            <label for="nom">Nom <span class="obligatoire">*</span></label>
+                            <input type="text" id="nom" name="nom" autocomplete="name" required>
+                        </div>
+
+                        <div class="champ">
+                            <label for="email">E-mail <span class="obligatoire">*</span></label>
+                            <input type="email" id="email" name="email" autocomplete="email" required>
+                        </div>
+                    </div>
+
+                    <div class="champ">
+                        <label for="sujet">Sujet <span class="obligatoire">*</span></label>
+                        <select id="sujet" name="sujet" required>
+                            <option value="question">Question sur un signalement</option>
+                            <option value="idee">Idée d'amélioration</option>
+                            <option value="probleme-site">Problème sur le site</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <div class="champ">
+                        <label for="message">Message <span class="obligatoire">*</span></label>
+                        <textarea id="message" name="message" rows="6" maxlength="1000" required></textarea>
+                        <p class="aide">1000 caractères maximum</p>
+                    </div>
+
+                    <button type="submit" class="bouton-envoyer">Envoyer le message</button>
+                </form>
+            </section>
+
+            <aside class="formulaire infos-contact" aria-labelledby="titre-infos">
+                <h2 id="titre-infos">Nous trouver</h2>
+                <p><strong>CampusPlex</strong><br>Ajaccio</p>
+                <p>Nous répondons aux messages dans les meilleurs délais.</p>
+
+                <!-- Encadré pour orienter vers le bon formulaire -->
+                <div class="encadre">
+                    <p><strong>Un problème dans la rue ?</strong></p>
+                    <p>Pour une plaque d'égout, un lampadaire ou des déchets, faites plutôt un signalement : il sera suivi par la ville.</p>
+                    <a href="index.html#nouveau-signalement">Signaler un problème →</a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="bas">
+        <div>
+            <p class="bas-titre">Aiuta a to cità — Aiacciu</p>
+            <p>Ensemble pour un cadre de vie plus sûr et plus agréable.</p>
+        </div>
+        <p class="bas-liens">
+            <a href="contact.html" aria-current="page">Nous contacter</a> ·
+            <a href="apropos.html">À propos</a> ·
+            Projet étudiant Mickaël Mébille · CLIC A1 2026
+        </p>
+    </footer>
+</body>
+</html>

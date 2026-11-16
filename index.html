@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil – Aiuta a to cità</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link href="./dist/output.css" rel="stylesheet">
+
+
+</head>
+<body>
+<div class="haut-de-page">
+        <header class="entete">
+        <!-- Logo et nom du site -->
+        <a href="index.html" class="identite">
+            <img src="IMAGES/logo-symbole.png" alt="">
+            <div>
+                <p class="nom-site">Aiuta a to cità</p>
+                <p class="ville">Aiacciu</p>
+            </div>
+        </a>
+
+        <!-- Menu de navigation -->
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="index.html" aria-current="page">Accueil</a>
+            <a href="signalements.html">Signalements</a>
+            <a href="suivi.html">Suivi</a>
+        </nav>
+
+        <!-- Lien nouveau signalement comme un bouton -->
+        <a href="#nouveau-signalement" class="bouton-signaler">
+            <span aria-hidden="true">+</span>
+            <span class="texte-bouton">Signaler un problème</span>
+        </a>
+    </header>
+
+        <!-- Bannière et texte de présentation -->
+        <section class="banniere" aria-labelledby="titre-accueil">
+            <img src="IMAGES/banniere-ajaccio.png" alt="" class="banniere-fond">
+            <div class="flou-degrade"></div>
+            <h1 id="titre-accueil">
+                Une ville plus propre et plus sûre<br>
+                <span>commence avec vous.</span>
+            </h1>
+            <p>Signalez un problème et suivez son évolution.</p>
+        </section>
+    </div>
+
+    <main>
+        <!-- Carte et formulaire côte à côte -->
+        <div class="zone-principale">
+            <section class="carte" aria-label="Carte des signalements">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d28142.903732353294!2d8.747676482238466!3d41.92662675567909!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sfr!4v1793608524379!5m2!1sfr!2sfr"
+                title="Carte d'Ajaccio"
+                style="border:0; width:100%; height:100%; min-height:350px;"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin">
+                </iframe>
+            </section>
+
+            <section class="formulaire" id="nouveau-signalement" aria-labelledby="titre-formulaire">
+                <h2 id="titre-formulaire">Nouveau signalement</h2>
+
+                <form>
+                    <div class="ligne">
+                        <div class="champ">
+                            <label for="categorie">Catégorie <span class="obligatoire">*</span></label>
+                            <select id="categorie" name="categorie" required>
+                                <option value="voirie">Voirie</option>
+                                <option value="eclairage">Éclairage</option>
+                                <option value="proprete">Propreté</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="champ">
+                            <label for="lieu">Lieu <span class="obligatoire">*</span></label>
+                            <select id="lieu" name="lieu" required>
+                                <option>Centre-ville</option>
+                                <option>Les Salines</option>
+                                <option>Saint-Jean</option>
+                                <option>Les Cannes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="champ">
+                        <label for="photo">Photo <span class="obligatoire">*</span></label>
+                        <!-- Le label entoure la zone (cliquer dessus ouvre le choix de fichier) -->
+                        <label for="photo" class="zone-photo">
+                            <strong>Ajouter une photo</strong>
+                            Appareil photo ou galerie · JPG, PNG (max 5 Mo)
+                        </label>
+                        <!-- Sur téléphone, accept="image/*" propose l'appareil photo ou la galerie -->
+                        <input type="file" id="photo" name="photo" accept="image/*" required>
+                    </div>
+
+                    <div class="champ">
+                        <label for="description">Description <span class="obligatoire">*</span></label>
+                        <textarea id="description" name="description" rows="3" maxlength="500"
+                            placeholder="Ex : plaque d'égout endommagée sur le trottoir. Risque de chute pour les piétons." required></textarea>
+                        <p class="aide">500 caractères maximum</p>
+                    </div>
+
+                    <button type="submit" class="bouton-envoyer">Envoyer le signalement</button>
+                </form>
+            </section>
+        </div>
+
+        <!-- Derniers signalements -->
+        <section class="derniers" aria-labelledby="titre-derniers">
+            <div class="derniers-titre">
+                <h2 id="titre-derniers">Derniers signalements</h2>
+                <a href="signalements.html">Voir tous les signalements →</a>
+            </div>
+
+            <div class="cartes-signalement">
+                <article class="signalement">
+                    <img src="IMAGES/plaque-egout.png" alt="Plaque d'égout cassée">
+                    <div class="signalement-texte">
+                        <div class="signalement-haut">
+                            <h3>Plaque d'égout endommagée</h3>
+                            <span class="statut statut-examiner">À examiner</span>
+                        </div>
+                        <p class="lieu">Ajaccio – Centre-ville</p>
+                        <p>Plaque d'égout cassée sur le trottoir. Risque de chute pour les piétons.</p>
+                        <p class="infos"><span>12 mars 2025</span><span>2 commentaires</span></p>
+                    </div>
+                </article>
+
+                <article class="signalement">
+                    <img src="IMAGES/lampadaire.png" alt="Lampadaire allumé la nuit">
+                    <div class="signalement-texte">
+                        <div class="signalement-haut">
+                            <h3>Éclairage défectueux</h3>
+                            <span class="statut statut-en-cours">En cours</span>
+                        </div>
+                        <p class="lieu">Ajaccio – Cours Napoléon</p>
+                        <p>Lampadaire en panne depuis plusieurs jours.</p>
+                        <p class="infos"><span>8 mars 2025</span><span>1 commentaire</span></p>
+                    </div>
+                </article>
+
+                <article class="signalement">
+                    <img src="IMAGES/dechets.png" alt="Sacs poubelle posés à côté des conteneurs">
+                    <div class="signalement-texte">
+                        <div class="signalement-haut">
+                            <h3>Dépôt de déchets</h3>
+                            <span class="statut statut-resolu">Résolu</span>
+                        </div>
+                        <p class="lieu">Ajaccio – Quartier des Cannes</p>
+                        <p>Dépôt de déchets en dehors des conteneurs.</p>
+                        <p class="infos"><span>2 mars 2025</span><span>3 commentaires</span></p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bas">
+        <div>
+            <p class="bas-titre">Aiuta a to cità — Aiacciu</p>
+            <p>Ensemble pour un cadre de vie plus sûr et plus agréable.</p>
+        </div>
+        <p class="bas-liens">
+            <a href="contact.html">Nous contacter</a> ·
+            <a href="apropos.html">À propos</a> ·
+            Projet étudiant Mickaël Mébille · CLIC A1 2026
+        </p>
+    </footer>
+</body>
+</html>

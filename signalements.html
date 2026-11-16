@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signalements – Aiuta a to cità</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link href="./dist/output.css" rel="stylesheet">
+</head>
+<body>
+    <div class="haut-de-page">
+    <header class="entete">
+        <!-- Logo et nom du site -->
+        <a href="index.html" class="identite">
+            <img src="IMAGES/logo-symbole.png" alt="" class="logo">
+            <div>
+                <p class="nom-site">Aiuta a to cità</p>
+                <p class="ville">Aiacciu</p>
+            </div>
+        </a>
+
+        <!-- Menu de navigation -->
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="index.html">Accueil</a>
+            <a href="signalements.html" aria-current="page">Signalements</a>
+            <a href="suivi.html">Suivi</a>
+        </nav>
+
+        <!-- Lien comme un bouton -->
+        <a href="index.html#nouveau-signalement" class="bouton-signaler">
+            <span aria-hidden="true">+</span>
+            <span class="texte-bouton">Signaler un problème</span>
+        </a>
+    </header>
+
+        <!-- Bannière plus basse -->
+        <section class="banniere banniere-petite" aria-labelledby="titre-signalements">
+            <img src="IMAGES/banniere-ajaccio.png" alt="" class="banniere-fond">
+            <div class="flou-degrade"></div>
+            <h1 id="titre-signalements">Signalements</h1>
+            <p>Tous les problèmes signalés par les habitants d'Ajaccio.</p>
+        </section>
+    </div>
+
+    <main>
+
+        <div class="page-contenu">
+            <!-- Résumé des statuts -->
+            <section class="bloc filtres" aria-label="Résumé des signalements">
+                <p class="filtres-titre">3 signalements :</p>
+                <span class="statut statut-examiner">1 à examiner</span>
+                <span class="statut statut-en-cours">1 en cours</span>
+                <span class="statut statut-resolu">1 résolu</span>
+            </section>
+
+            <!-- Liste des signalements -->
+            <div class="liste-signalements">
+                <article class="signalement signalement-grand">
+                    <img src="IMAGES/plaque-egout.png" alt="Plaque d'égout cassée">
+                    <div class="signalement-texte">
+                        <div class="signalement-haut">
+                            <h2>Plaque d'égout endommagée</h2>
+                            <span class="statut statut-examiner">À examiner</span>
+                        </div>
+                        <p class="categorie">Voirie</p>
+                        <p class="lieu">Centre-ville</p>
+                        <p>Plaque d'égout cassée sur le trottoir. Risque de chute pour les piétons.</p>
+                        <p class="infos">
+                            <span>Signalé le 12 mars 2025 · 2 commentaires</span>
+                            <a href="suivi.html#sig-0012">Voir le suivi →</a>
+                        </p>
+                    </div>
+                </article>
+
+                <article class="signalement signalement-grand">
+                    <img src="IMAGES/lampadaire.png" alt="Lampadaire allumé la nuit">
+                    <div class="signalement-texte">
+                        <div class="signalement-haut">
+                            <h2>Éclairage défectueux</h2>
+                            <span class="statut statut-en-cours">En cours</span>
+                        </div>
+                        <p class="categorie">Éclairage</p>
+                        <p class="lieu">Cours Napoléon</p>
+                        <p>Lampadaire en panne depuis plusieurs jours.</p>
+                        <p class="infos">
+                            <span>Signalé le 8 mars 2025 · 1 commentaire</span>
+                            <a href="suivi.html#sig-0009">Voir le suivi →</a>
+                        </p>
+                    </div>
+                </article>
+
+                <article class="signalement signalement-grand">
+                    <img src="IMAGES/dechets.png" alt="Sacs poubelle posés à côté des conteneurs">
+                    <div class="signalement-texte">
+                        <div class="signalement-haut">
+                            <h2>Dépôt de déchets</h2>
+                            <span class="statut statut-resolu">Résolu</span>
+                        </div>
+                        <p class="categorie">Propreté</p>
+                        <p class="lieu">Quartier des Cannes</p>
+                        <p>Dépôt de déchets en dehors des conteneurs.</p>
+                        <p class="infos">
+                            <span>Signalé le 2 mars 2025 · 3 commentaires</span>
+                            <a href="suivi.html#sig-0007">Voir le suivi →</a>
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bas">
+        <div>
+            <p class="bas-titre">Aiuta a to cità — Aiacciu</p>
+            <p>Ensemble pour un cadre de vie plus sûr et plus agréable.</p>
+        </div>
+        <p class="bas-liens">
+            <a href="contact.html">Nous contacter</a> ·
+            <a href="apropos.html">À propos</a> ·
+            Projet étudiant Mickaël Mébille · CLIC A1 2026
+        </p>
+    </footer>
+</body>
+</html>
